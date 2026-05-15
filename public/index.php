@@ -1,20 +1,24 @@
 <?php
-require '../helpers.php';
-require basePath('views/home.view.php');
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
 
-require'../helpers.php';
-require basePath('Database.php');
-$config = require basePath('config/db.php');
+require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../helpers.php';
 
-$db = new Database($config);
-require basePath('Router.php');
+// require '../helpers.php';
+// require basePath('framework/router.php');
+// require basePath('framework/database.php');
+
+use Framework\Router;
+
 $router = new Router();
 
 $routes = require basePath('routes.php');
-$uri = $_SERVER['REQUEST_URI'];
-$method = $_SERVER['REQUEST_METHOD'];
 
-$router->route($uri, $method);
+$uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
+
+$router->route($uri);
 
 // if (array_key_exists($uri, $routes)) {
 //     require basePath($routes[$uri]);

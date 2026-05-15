@@ -1,6 +1,6 @@
 /* ============================================================
    JOBEES — CUSTOM STYLESHEET
-   Pangalan ng Student: ______________________________
+   Pangalan ng Student: John Ruzzel V. Sansait
    Theme Name:          Midnight Hive
    ============================================================ */
 
@@ -16,14 +16,14 @@
    ---------------------------------------------------------------- */
 
 :root {
-  --color-header:       #0A0F1E;   /* Header at navigation bar — deep midnight navy */
-  --color-accent:       #F5B800;   /* "Post a Job" button at mga highlight — honey amber */
-  --color-page-bg:      #080C18;   /* Background ng buong page — near-black navy */
-  --color-card-bg:      #111827;   /* Background ng mga card/box — dark slate */
+  --color-header:       #212121;   /* Header at navigation bar — deep midnight navy */
+  --color-accent:       #000000;   /* "Post a Job" button at mga highlight — honey amber */
+  --color-page-bg:      #101010;   /* Background ng buong page — near-black navy */
+  --color-card-bg:      #272e3e;   /* Background ng mga card/box — dark slate */
   --color-heading:      #F0EAD6;   /* Kulay ng mga title at heading — warm cream */
-  --color-body-text:    #9BA8BF;   /* Regular na body text — muted blue-gray */
-  --color-link:         #F5B800;   /* Mga clickable na links — amber gold */
-  --color-tag-bg:       #1C2035;   /* Background ng mga tag/badge — deep indigo */
+  --color-body-text:    #ffffff;   /* Regular na body text — WHITE */
+  --color-link:         #ffffff;   /* Mga clickable na links — white */
+  --color-tag-bg:       #000000;   /* Background ng mga tag/badge — deep indigo */
   --color-tag-text:     #F5B800;   /* Text ng mga tag/badge — amber */
   --color-footer:       #05070F;   /* Footer background — darkest navy */
   --showcase-overlay:   rgba(5, 8, 20, 0.65); /* Hero banner overlay */
@@ -66,6 +66,12 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading) !important;
   color: var(--color-heading) !important;
+}
+
+/* Card description text should be white for better contrast */
+.rounded-lg.bg-white .p-4 > p,
+.rounded-lg.bg-white .p-4 > .description {
+  color: #ffffff !important;
 }
 
 a {
@@ -159,20 +165,20 @@ a:hover {
 
 /* Input fields — dark themed */
 input, select, textarea {
-  background-color: #141929 !important;
-  border-color: #2A3352 !important;
+  background-color: #9b9da5 !important;
+  border-color: #fdfdfd !important;
   color: var(--color-heading) !important;
   border-radius: var(--border-radius) !important;
 }
 
 input::placeholder, textarea::placeholder {
-  color: #ffffff !important;
+  color: #1a1a1a !important;
 }
 
 input:focus, select:focus, textarea:focus {
   border-color: var(--color-accent) !important;
   outline: none !important;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 0 0 3px rgba(174, 134, 14, 0.15) !important;
 }
 
 /* Success badge */
@@ -182,11 +188,11 @@ input:focus, select:focus, textarea:focus {
 /* Card hover lift */
 .bg-white:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(210, 203, 203, 0.55) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55) !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 /* Honeycomb-inspired thin top border on cards */
 .bg-white {
-  border-top: 6px solid rgba(124, 97, 14, 0.856) !important;
+  border-top: 6px solid rgba(230, 201, 11, 0.834) !important;
 }

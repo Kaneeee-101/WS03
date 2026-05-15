@@ -1,0 +1,16 @@
+{
+    "name": "kaneeee-101/ws03",
+    "description": "A simple PHP web application for managing listings.",
+    "authors": [
+        {
+            "name": "John Ruzzel Sansait",
+            "email": "Sjohnruzzel@gmail.com"
+        }
+    ],
+  "autoload": {
+    "psr-4": {
+        "Framework\\": "framework/",
+      "App\\": "app/"
+    }
+  }
+}
