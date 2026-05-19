@@ -2,10 +2,11 @@
 
 namespace Framework;
 use App\Controller\errorController;
+use Framework\Middleware\Authorize;
 
 class Router{
     protected $routes = [];
-    public function registerRoutes($method, $uri, $action)
+    public function registerRoutes($method, $uri, $action, $middleware = [])
     {
         list($controller, $controllerMethod) = explode('@', $action);
 
@@ -13,30 +14,34 @@ class Router{
             'method' => $method,
             'uri' => $uri,
             'controller' => $controller,
-            'controllerMethod' => $controllerMethod
+            'controllerMethod' => $controllerMethod,
+            'middleware' => $middleware
         ];
     }
 
-    public function get($uri, $controller){
-        $this->registerRoutes('GET', $uri, $controller);
+    public function get($uri, $controller, $middleware  = []){
+        $this->registerRoutes('GET', $uri, $controller, $middleware);
     }
 
-    public function post($uri, $controller){
-        $this->registerRoutes('POST', $uri, $controller);
+    public function post($uri, $controller, $middleware  = []){
+        $this->registerRoutes('POST', $uri, $controller, $middleware);
     }
 
-    public function put($uri, $controller){
-        $this->registerRoutes('PUT', $uri, $controller);
+    public function put($uri, $controller, $middleware  = []){
+        $this->registerRoutes('PUT', $uri, $controller, $middleware);
     }
 
-    public function delete($uri, $controller){
-        $this->registerRoutes('DELETE', $uri, $controller);
+    public function delete($uri, $controller, $middleware  = []){
+        $this->registerRoutes('DELETE', $uri, $controller, $middleware);
     }
 
     public function route($uri){
         $requestMethod = $_SERVER ['REQUEST_METHOD'];
         
         foreach($this->routes as $route){
+
+        // ensure $params is always defined for later controller invocation
+        $params = [];
 
         $uriSegments = explode('/' , trim($uri, '/'));
 
@@ -68,6 +73,11 @@ class Router{
         // FIX B: dispatch block is now INSIDE the foreach loop
         if($match)
         {
+            foreach($route['middleware'] as $middleware)
+            {
+                (new Authorize())->handle($middleware);
+                
+            }
             $controller = 'App\\Controller\\' . $route['controller'];
             $controllerMethod = $route['controllerMethod'];
 

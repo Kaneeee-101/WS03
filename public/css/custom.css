@@ -1,12 +1,13 @@
 /* ============================================================
-   JOBEES — CUSTOM STYLESHEET
+   JOBEES – CUSTOM STYLESHEET
    Pangalan ng Student: John Ruzzel V. Sansait
    Theme Name:          Midnight Hive
+   Description: Dark honeycomb glassmorphism with warm amber glow
    ============================================================ */
 
 /* --- Google Fonts Import ---
-   Syne    — bold, geometric display font para sa headings
-   DM Sans — clean, modern body font
+   Syne    – bold, geometric display font para sa headings
+   DM Sans – clean, modern body font
 */
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap');
 
@@ -14,104 +15,256 @@
 /* ----------------------------------------------------------------
    SECTION 1: MGA KULAY (Colors)
    ---------------------------------------------------------------- */
-
 :root {
-  --color-header:       #212121;   /* Header at navigation bar — deep midnight navy */
-  --color-accent:       #000000;   /* "Post a Job" button at mga highlight — honey amber */
-  --color-page-bg:      #101010;   /* Background ng buong page — near-black navy */
-  --color-card-bg:      #272e3e;   /* Background ng mga card/box — dark slate */
-  --color-heading:      #F0EAD6;   /* Kulay ng mga title at heading — warm cream */
-  --color-body-text:    #ffffff;   /* Regular na body text — WHITE */
-  --color-link:         #ffffff;   /* Mga clickable na links — white */
-  --color-tag-bg:       #000000;   /* Background ng mga tag/badge — deep indigo */
-  --color-tag-text:     #F5B800;   /* Text ng mga tag/badge — amber */
-  --color-footer:       #05070F;   /* Footer background — darkest navy */
-  --showcase-overlay:   rgba(5, 8, 20, 0.65); /* Hero banner overlay */
+  --color-header:       rgba(9, 14, 31, 0.85);   /* Glassy midnight header */
+  --color-accent:       #F5B800;                  /* Warm amber */
+  --color-accent-2:     #FF8C00;                  /* Deep amber glow */
+  --color-page-bg:      #090E1F;                  /* Deep midnight */
+  --color-card-bg:      rgba(17, 24, 39, 0.75);  /* Glass card */
+  --color-heading:      #F8FAFC;                  /* Soft white */
+  --color-body-text:    #E2E8F0;                  /* Light gray */
+  --color-link:         #FFFFFF;                  /* White links */
+  --color-tag-bg:       rgba(245, 184, 0, 0.12); /* Amber tag bg */
+  --color-tag-text:     #ffffff;                  /* White tag text */
+  --color-footer:       #05070F;                  /* Darkest navy */
+  --showcase-overlay:   rgba(5, 8, 20, 0.72);    /* Hero overlay */
+
+  --border-radius:      12px;
+  --card-shadow:        0 24px 60px rgba(0, 0, 0, 0.40);
+  --glass-border:       1px solid rgba(255, 255, 255, 0.10);
+
+  --font-heading: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
 }
-
-
-/* ----------------------------------------------------------------
-   SECTION 2: MGA FONT (Typography)
-   ---------------------------------------------------------------- */
-
-:root {
-  --font-heading: 'Syne', sans-serif;       /* Para sa mga title at heading */
-  --font-body:    'DM Sans', sans-serif;    /* Para sa regular na text */
-}
-
-
-/* ----------------------------------------------------------------
-   SECTION 3: HUGIS AT ESTILO (Shape & Style)
-   ---------------------------------------------------------------- */
-
-:root {
-  --border-radius: 6px;
-  --card-shadow:   0 4px 24px rgba(0, 0, 0, 0.45);
-}
-
-
 
 
 /* ================================================================
-   === HUWAG I-EDIT ANG SECTION NA ITO (unless gusto mong advanced!) ===
-   === Ito ang code na gumagamit ng iyong mga variables sa itaas.  ===
+   GLOBAL RESET
    ================================================================ */
-
-body {
-  font-family: var(--font-body) !important;
-  background-color: var(--color-page-bg) !important;
-  color: var(--color-body-text) !important;
+* {
+  box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* ================================================================
+   BODY
+   ================================================================ */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body) !important;
+  color: var(--color-body-text) !important;
+  background:
+    radial-gradient(circle at top right, rgba(245, 184, 0, 0.10), transparent 40%),
+    radial-gradient(circle at bottom left, rgba(255, 140, 0, 0.08), transparent 45%),
+    linear-gradient(135deg, #090E1F 0%, #0F172A 50%, #090E1F 100%) !important;
+  background-attachment: fixed;
+}
+
+
+/* ================================================================
+   TYPOGRAPHY
+   ================================================================ */
 h1, h2, h3, h4, h5, h6 {
+  margin: 0;
   font-family: var(--font-heading) !important;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--color-heading) !important;
 }
 
-/* Card description text should be white for better contrast */
-.rounded-lg.bg-white .p-4 > p,
-.rounded-lg.bg-white .p-4 > .description {
-  color: #ffffff !important;
+p, span, li {
+  line-height: 1.7;
 }
 
 a {
   color: var(--color-link) !important;
+  text-decoration: none;
+  transition: all 0.25s ease;
 }
 
-header {
-  background-color: var(--color-header) !important;
+a:hover {
+  color: #FFFFFF !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  opacity: 0.92;
 }
 
+
+/* ================================================================
+   HEADER & NAVIGATION
+   ================================================================ */
+header,
 .bg-blue-900,
-.bg-blue-800 {
-  background-color: var(--color-header) !important;
+.bg-blue-800,
+.bg-black {
+  background: var(--color-header) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
 }
 
-.bg-yellow-500 {
-  background-color: var(--color-accent) !important;
+
+/* ================================================================
+   BUTTONS
+   ================================================================ */
+
+/* Catch teal/cyan/emerald variants often used for action buttons */
+.bg-teal-500, .bg-teal-600, .bg-teal-700,
+.bg-cyan-500, .bg-cyan-600, .bg-cyan-700,
+.bg-emerald-500, .bg-emerald-600,
+.bg-green-500, .bg-green-600,
+.bg-purple-500, .bg-purple-600,
+.bg-indigo-500, .bg-indigo-600 {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent),
+    var(--color-accent-2)
+  ) !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+  border: none !important;
+  box-shadow:
+    0 10px 30px rgba(245, 184, 0, 0.30),
+    0 0 20px rgba(255, 140, 0, 0.15);
+  transition: all 0.3s ease !important;
+}
+
+.bg-teal-500:hover, .bg-teal-600:hover, .bg-teal-700:hover,
+.bg-cyan-500:hover, .bg-cyan-600:hover,
+.bg-emerald-500:hover, .bg-emerald-600:hover,
+.bg-green-500:hover, .bg-green-600:hover,
+.bg-purple-500:hover, .bg-purple-600:hover,
+.bg-indigo-500:hover, .bg-indigo-600:hover {
+  transform: translateY(-3px) scale(1.02);
+  filter: brightness(1.08);
+  box-shadow:
+    0 16px 40px rgba(245, 184, 0, 0.40),
+    0 0 30px rgba(255, 140, 0, 0.25) !important;
+}
+
+
+a[href*="post"],
+a[href*="job/create"],
+a[href*="job/new"],
+button[type="submit"] {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent),
+    var(--color-accent-2)
+  ) !important;
+  color: #000000 !important;
+  font-family: var(--font-heading) !important;
+  font-weight: 700 !important;
+  padding: 0.55rem 1.25rem !important;
+  border-radius: var(--border-radius) !important;
+  border: none !important;
+  box-shadow:
+    0 10px 30px rgba(245, 184, 0, 0.30),
+    0 0 20px rgba(255, 140, 0, 0.15);
+  transition: all 0.3s ease !important;
+  text-decoration: none !important;
+}
+
+a[href*="post"]:hover,
+a[href*="job/create"]:hover,
+a[href*="job/new"]:hover {
+  transform: translateY(-3px) scale(1.02);
+  filter: brightness(1.08);
+  box-shadow:
+    0 16px 40px rgba(245, 184, 0, 0.40),
+    0 0 30px rgba(255, 140, 0, 0.25) !important;
+  text-decoration: none !important;
+}
+
+.bg-yellow-500,
+.bg-blue-500 {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent),
+    var(--color-accent-2)
+  ) !important;
+  color: #000000 !important;
+  border: none !important;
+  box-shadow:
+    0 10px 30px rgba(245, 184, 0, 0.30),
+    0 0 20px rgba(255, 140, 0, 0.15);
+  transition: all 0.3s ease !important;
 }
 
 .text-yellow-500 {
   color: var(--color-accent) !important;
 }
 
-.hover\:bg-yellow-600:hover {
-  background-color: var(--color-accent) !important;
-  filter: brightness(0.88);
+.hover\:bg-yellow-600:hover,
+.bg-yellow-500:hover,
+.bg-blue-500:hover {
+  transform: translateY(-3px) scale(1.02);
+  filter: brightness(1.08);
+  box-shadow:
+    0 16px 40px rgba(245, 184, 0, 0.40),
+    0 0 30px rgba(255, 140, 0, 0.25) !important;
 }
 
-.bg-blue-500 {
-  background-color: var(--color-accent) !important;
-}
 
+/* ================================================================
+   CARDS
+   ================================================================ */
 .bg-white {
-  background-color: var(--color-card-bg) !important;
+  background: var(--color-card-bg) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: var(--glass-border) !important;
   border-radius: var(--border-radius) !important;
   box-shadow: var(--card-shadow) !important;
+  position: relative;
+  overflow: hidden;
 }
 
+.bg-white::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.06),
+      transparent 45%
+    );
+  pointer-events: none;
+}
+
+.bg-white:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.50),
+    0 0 30px rgba(245, 184, 0, 0.10) !important;
+  transition: all 0.35s ease;
+}
+
+/* Honeycomb-inspired amber top border */
+.bg-white {
+  border-top: 6px solid rgba(245, 184, 0, 0.92) !important;
+}
+
+/* Card description text */
+.rounded-lg.bg-white .p-4 > p,
+.rounded-lg.bg-white .p-4 > .description {
+  color: #E2E8F0 !important;
+}
+
+
+/* ================================================================
+   TAGS & BADGES
+   ================================================================ */
 .bg-indigo-100 {
-  background-color: var(--color-tag-bg) !important;
+  background: var(--color-tag-bg) !important;
+  border: 1px solid rgba(245, 184, 0, 0.20);
 }
 
 .text-indigo-700,
@@ -119,12 +272,112 @@ header {
   color: var(--color-tag-text) !important;
 }
 
+
+/* ================================================================
+   TEXT COLORS
+   ================================================================ */
 .text-blue-700,
 .text-blue-500,
 .text-blue-900 {
   color: var(--color-link) !important;
 }
 
+/* ================================================================
+   DARK TEXT VISIBILITY FIXES
+   All Tailwind dark/black text classes → light equivalents
+   so they stay readable on dark card & page backgrounds
+   ================================================================ */
+
+/* Black & near-black */
+.text-black,
+.text-gray-900,
+.text-gray-800 {
+  color: #F8FAFC !important;
+}
+
+/* Dark grays → soft light gray */
+.text-gray-700,
+.text-gray-600 {
+  color: #CBD5E1 !important;
+}
+
+/* Medium grays → muted but visible */
+.text-gray-500,
+.text-gray-400 {
+  color: #94A3B8 !important;
+}
+
+/* Light section wrappers → deep dark so text inside stays readable */
+.bg-gray-50,
+.bg-gray-100,
+.bg-gray-200,
+.bg-gray-300 {
+  background: #090E1F !important;
+  color: #E2E8F0 !important;
+}
+
+/* Force all child text in those sections to be visible */
+.bg-gray-50 *,
+.bg-gray-100 *,
+.bg-gray-200 *,
+.bg-gray-300 * {
+  color: #E2E8F0 !important;
+}
+
+/* Re-assert headings and links inside those sections */
+.bg-gray-50 h1, .bg-gray-100 h1, .bg-gray-200 h1,
+.bg-gray-50 h2, .bg-gray-100 h2, .bg-gray-200 h2,
+.bg-gray-50 h3, .bg-gray-100 h3, .bg-gray-200 h3,
+.bg-gray-50 h4, .bg-gray-100 h4, .bg-gray-200 h4,
+.bg-gray-50 h5, .bg-gray-100 h5, .bg-gray-200 h5,
+.bg-gray-50 h6, .bg-gray-100 h6, .bg-gray-200 h6 {
+  color: var(--color-heading) !important;
+}
+
+.bg-gray-50 a, .bg-gray-100 a, .bg-gray-200 a {
+  color: var(--color-accent) !important;
+}
+
+/* Dark text on colored backgrounds (e.g. green/red badges) */
+.text-green-700,
+.text-green-900 {
+  color: #4ADE80 !important;
+}
+
+.text-red-700,
+.text-red-900 {
+  color: #FCA5A5 !important;
+}
+
+.text-yellow-700,
+.text-yellow-800,
+.text-yellow-900 {
+  color: var(--color-accent) !important;
+}
+
+/* Any remaining dark text inside cards */
+.bg-white *:not(a):not(button):not(h1):not(h2):not(h3):not(h4):not(h5):not(h6) {
+  color: var(--color-body-text);
+}
+
+/* Re-assert headings and links inside cards so the wildcard above doesn't clobber them */
+.bg-white h1,
+.bg-white h2,
+.bg-white h3,
+.bg-white h4,
+.bg-white h5,
+.bg-white h6 {
+  color: var(--color-heading) !important;
+}
+
+.bg-white a {
+  color: var(--color-link) !important;
+}
+
+
+/* ================================================================
+   ROUNDED ELEMENTS
+   ================================================================ */
 button,
 .rounded,
 .rounded-lg,
@@ -132,67 +385,150 @@ button,
   border-radius: var(--border-radius) !important;
 }
 
+
+/* ================================================================
+   HERO OVERLAY
+   ================================================================ */
 .overlay {
-  background-color: var(--showcase-overlay) !important;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(9, 14, 31, 0.25),
+      rgba(9, 14, 31, 0.80)
+    ) !important;
 }
 
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
 footer,
 .bg-indigo-900 {
-  background-color: var(--color-footer) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 7, 15, 0.95),
+    rgba(0, 0, 0, 1)
+  ) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.bg-gray-100 {
-  background-color: var(--color-page-bg) !important;
-}
+
+/* ================================================================
+   PAGE BACKGROUND HELPERS
+   (bg-gray-100 is handled in the visibility fixes section above)
+   ================================================================ */
 
 
-/* ----------------------------------------------------------------
-   ADVANCED ZONE — Para sa gustong mag-explore pa!
-   ---------------------------------------------------------------- */
-
-/* Hover effect sa mga link */
-a:hover {
-  text-decoration: underline;
-  opacity: 0.85;
-}
-
-/* Subtle gold glow on accent buttons */
-.bg-yellow-500:hover,
-.bg-blue-500:hover {
-  box-shadow: 0 0 18px rgba(245, 184, 0, 0.40) !important;
-  transition: box-shadow 0.2s ease;
-}
-
-/* Input fields — dark themed */
-input, select, textarea {
-  background-color: #9b9da5 !important;
-  border-color: #fdfdfd !important;
-  color: var(--color-heading) !important;
+/* ================================================================
+   FORM INPUTS
+   ================================================================ */
+input,
+select,
+textarea {
+  background: rgba(9, 14, 31, 0.85) !important;
+  color: #F8FAFC !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-radius: var(--border-radius) !important;
+  transition: all 0.25s ease;
 }
 
-input::placeholder, textarea::placeholder {
-  color: #1a1a1a !important;
+input::placeholder,
+textarea::placeholder {
+  color: #94A3B8 !important;
+  opacity: 1 !important;
 }
 
-input:focus, select:focus, textarea:focus {
-  border-color: var(--color-accent) !important;
+input.bg-white,
+textarea.bg-white,
+select.bg-white,
+input.placeholder-white,
+textarea.placeholder-white,
+select.placeholder-white {
+  background: #111827 !important;
+  color: #F8FAFC !important;
+}
+
+input.bg-white::placeholder,
+textarea.bg-white::placeholder,
+input.placeholder-white::placeholder,
+textarea.placeholder-white::placeholder {
+  color: #F8FAFC !important;
+  opacity: 1 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
   outline: none !important;
-  box-shadow: 0 0 0 3px rgba(174, 134, 14, 0.15) !important;
+  border-color: var(--color-accent) !important;
+  box-shadow:
+    0 0 0 4px rgba(245, 184, 0, 0.15),
+    0 0 20px rgba(245, 184, 0, 0.10) !important;
 }
 
-/* Success badge */
-.bg-green-100 { background-color: #0D2818 !important; }
-.text-green-800 { color: #4ADE80 !important; }
 
-/* Card hover lift */
-.bg-white:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55) !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+/* ================================================================
+   ALERTS
+   ================================================================ */
+.form-error,
+.invalid-feedback,
+.field-error {
+  background: rgba(239, 68, 68, 0.12) !important;
+  color: #FCA5A5 !important;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  padding: 0.85rem 1rem !important;
+  border-radius: var(--border-radius) !important;
+  margin-top: 0.6rem !important;
+  font-size: 0.95rem !important;
 }
 
-/* Honeycomb-inspired thin top border on cards */
-.bg-white {
-  border-top: 6px solid rgba(230, 201, 11, 0.834) !important;
+/* Success state */
+.bg-green-100 {
+  background: rgba(34, 197, 94, 0.12) !important;
+}
+
+.text-green-800 {
+  color: #4ADE80 !important;
+}
+
+
+/* ================================================================
+   CUSTOM SCROLLBAR
+   ================================================================ */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090E1F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--color-accent),
+    var(--color-accent-2)
+  );
+  border-radius: 999px;
+}
+
+
+/* ================================================================
+   ANIMATIONS
+   ================================================================ */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bg-white,
+section,
+header {
+  animation: fadeUp 0.6s ease;
 }

@@ -33,14 +33,15 @@ function loadView($name, $data = [])
  * Load a partial
  * 
  * @param string $name
+ * @param array $data
  * @return void
  */
-function loadPartial($name)
+function loadPartial($name, $data = [])
 {
     $partialPath = basePath("app/views/partials/{$name}.php");
 
     if (file_exists($partialPath)) {
-        
+        extract($data);
         require $partialPath;
     } else {
         echo "Partial '{$name}' not found";
@@ -72,7 +73,23 @@ function inspectAndDie($value)
     die(var_dump($value));
     echo '</pre>';
 }
-    function formatSalary($salary)
-    {
-        return '$' . number_format(floatval($salary));
+
+function sanitizeInput($value)
+{
+    if (is_string($value)) {
+        return trim(htmlspecialchars($value, ENT_QUOTES, 'UTF-8'));
     }
+
+    return $value;
+}
+
+function redirect($path)
+{
+    header("Location: {$path}");
+    exit;
+}
+
+function formatSalary($salary)
+{
+    return '$' . number_format(floatval($salary));
+}

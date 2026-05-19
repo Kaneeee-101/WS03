@@ -3,13 +3,19 @@
 <?php
     require basePath('app/views/partials/navbar.php'); ?>
 <?php
-    require basePath('app/views/partials/showcase-search.php'); ?>
-<?php
     require basePath('app/views/partials/top-banner.php'); ?>
  
+
     <section>
       <div class="container mx-auto p-4 mt-4">
-        <div class="text-center text-3xl mb-4 font-bold border border-gray-300 p-3">Recent Jobs</div>
+        <?= loadPartial('message') ?>
+        <div class="text-center text-3xl mb-4 font-bold border border-gray-300 p-3">
+          <?php if (isset($keywords) || isset($location)): ?>
+            Search Results For: <?= htmlspecialchars($keywords) ?>  
+          <?php else: ?>
+            All Jobs
+          <?php endif; ?>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
 
           <?php foreach($listings as $listing) : ?>
@@ -43,7 +49,7 @@
           <?php endforeach; ?>
         
         </div>
-        <a href="listings" class="block text-xl text-center">
+        <a href="/listings" class="block text-xl text-center">
           <i class="fa fa-arrow-alt-circle-right"></i>
           Show All Jobs
         </a>

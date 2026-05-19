@@ -1,15 +1,20 @@
 <?php
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
 
 require __DIR__ . '/../vendor/autoload.php';
-require __DIR__ . '/../helpers.php';
+
+
+
 
 // require '../helpers.php';
 // require basePath('framework/router.php');
 // require basePath('framework/database.php');
 
 use Framework\Router;
+use Framework\Session;
+
+Session::start();
+
+require __DIR__ . '/../helpers.php';
 
 $router = new Router();
 
